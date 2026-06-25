@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UX Storytelling — Opções de Setup</title>
+  <style>
+    :root {
+      --bg: #0f0f10;
+      --surface: #1a1a1d;
+      --surface2: #242428;
+      --border: #2e2e34;
+      --text: #e8e8ed;
+      --muted: #8e8e9a;
+      --accent: #6e56cf;
+      --accent2: #3b82f6;
+      --accent3: #10b981;
+      --tag-bg: #1e1e2e;
+      --tag-text: #a78bfa;
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* ── Header ── */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .header-tag {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      border: 1px solid #3b2f6e;
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 72px 40px 48px;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 20px;
+    }
+
+    .hero-eyebrow span {
+      width: 20px; height: 1px;
+      background: var(--border);
+    }
+
+    .hero h1 {
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: -1.2px;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #e8e8ed 0%, #8e8e9a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* ── Section ── */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 40px;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .option-badge {
+      flex-shrink: 0;
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .badge-1 { background: #1e1629; color: var(--accent); border: 1px solid #3b2f6e; }
+    .badge-2 { background: #0f1e2e; color: var(--accent2); border: 1px solid #1d4070; }
+    .badge-3 { background: #0d1f1a; color: var(--accent3); border: 1px solid #1a4035; }
+
+    .section-meta h2 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+
+    .section-meta p {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 560px;
+    }
+
+    .ref-chips {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ref-chip {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* ── Screens grid ── */
+    .screens-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .screen-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+
+    .screen-card:hover {
+      border-color: #3e3e48;
+      transform: translateY(-2px);
+    }
+
+    .screen-preview {
+      aspect-ratio: 9 / 16;
+      background: #121215;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .screen-label {
+      padding: 10px 14px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .screen-label .app-name {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .screen-label .step-tag {
+      background: var(--surface2);
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 10px;
+    }
+
+    /* ── Pro/Con bar ── */
+    .verdict-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .verdict-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+    }
+
+    .verdict-box h4 {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+
+    .verdict-box.pros h4 { color: var(--accent3); }
+    .verdict-box.cons h4 { color: #f87171; }
+
+    .verdict-box ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .verdict-box li {
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .verdict-box li::before { flex-shrink: 0; }
+    .pros li::before { content: '↑'; color: var(--accent3); }
+    .cons li::before { content: '↓'; color: #f87171; }
+
+    /* ══════════════════════════════════
+       MOCKUP SVG COMPONENTS
+    ══════════════════════════════════ */
+
+    /* Shared phone frame */
+    .phone-frame {
+      width: 100%;
+      height: 100%;
+      background: #0a0a0c;
+      border-radius: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 14px 14px;
+      gap: 0;
+      position: relative;
+    }
+
+    .phone-notch {
+      width: 60px; height: 5px;
+      background: #2a2a30;
+      border-radius: 3px;
+      margin: 0 auto 16px;
+    }
+
+    /* — OPTION 1: Wizard — */
+    .wiz-step-dots {
+      display: flex; gap: 5px; justify-content: center; margin-bottom: 18px;
+    }
+
+    .wiz-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #2a2a35;
+    }
+
+    .wiz-dot.active { background: var(--accent); width: 18px; border-radius: 3px; }
+
+    .wiz-question {
+      font-size: 9px;
+      font-weight: 600;
+      color: #d0d0e0;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .wiz-option {
+      border: 1px solid #2a2a35;
+      border-radius: 7px;
+      padding: 7px 10px;
+      margin-bottom: 7px;
+      font-size: 8.5px;
+      color: #8e8e9a;
+      display: flex; align-items: center; gap: 7px;
+    }
+
+    .wiz-option.selected {
+      border-color: var(--accent);
+      background: #1a1433;
+      color: #c4b5fd;
+    }
+
+    .wiz-radio {
+      width: 10px; height: 10px; border-radius: 50%;
+      border: 1.5px solid currentColor;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .wiz-radio-inner {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .wiz-cta {
+      margin-top: auto;
+      background: var(--accent);
+      border-radius: 7px;
+      padding: 8px;
+      text-align: center;
+      font-size: 9px;
+      font-weight: 600;
+      color: white;
+    }
+
+    .wiz-progress-bar {
+      height: 2px;
+      background: #2a2a35;
+      border-radius: 2px;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .wiz-progress-fill {
+      height: 100%;
+      width: 50%;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    /* — OPTION 2: Template Selection — */
+    .tmpl-header {
+      font-size: 9px;
+      font-weight: 600;
+      color: #d0d0e0;
+      margin-bottom: 4px;
+    }
+
+    .tmpl-sub {
+      font-size: 7.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .tmpl-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .tmpl-card {
+      border: 1px solid #2a2a35;
+      border-radius: 7px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .tmpl-card.active { border-color: var(--accent2); }
+
+    .tmpl-thumb {
+      height: 44px;
+      background: #16161a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .tmpl-thumb-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 6px;
+      width: 100%;
+    }
+
+    .tmpl-line {
+      height: 3px;
+      border-radius: 2px;
+      background: #2e2e38;
+    }
+
+    .tmpl-line.accent { background: var(--accent2); opacity: 0.6; }
+    .tmpl-line.short { width: 60%; }
+    .tmpl-line.medium { width: 80%; }
+
+    .tmpl-name {
+      font-size: 7.5px;
+      color: var(--muted);
+      padding: 5px 7px;
+      border-top: 1px solid #1e1e25;
+    }
+
+    .tmpl-card.active .tmpl-name { color: var(--accent2); }
+
+    .tmpl-blank {
+      border: 1px dashed #2a2a35;
+      border-radius: 7px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .tmpl-blank-plus {
+      font-size: 14px;
+      color: #3e3e48;
+    }
+
+    .tmpl-blank-text {
+      font-size: 7px;
+      color: #3e3e48;
+    }
+
+    .tmpl-cta {
+      background: var(--accent2);
+      border-radius: 7px;
+      padding: 7px;
+      text-align: center;
+      font-size: 8.5px;
+      font-weight: 600;
+      color: white;
+      margin-top: auto;
+    }
+
+    /* — OPTION 3: Checklist — */
+    .chk-app-header {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
+    }
+
+    .chk-avatar {
+      width: 20px; height: 20px; border-radius: 5px;
+      background: linear-gradient(135deg, var(--accent3), #059669);
+    }
+
+    .chk-app-title { font-size: 9px; font-weight: 600; color: #d0d0e0; }
+    .chk-app-sub { font-size: 7px; color: var(--muted); }
+
+    .chk-content-preview {
+      background: #16161a;
+      border: 1px solid #2a2a35;
+      border-radius: 7px;
+      padding: 10px;
+      margin-bottom: 10px;
+      min-height: 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .chk-preview-line {
+      height: 3px;
+      border-radius: 2px;
+      background: #2e2e38;
+    }
+
+    .chk-panel {
+      background: #161620;
+      border: 1px solid #2e2e40;
+      border-radius: 7px;
+      padding: 8px;
+    }
+
+    .chk-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .chk-panel-title {
+      font-size: 7.5px;
+      font-weight: 600;
+      color: #d0d0e0;
+    }
+
+    .chk-progress-text {
+      font-size: 7px;
+      color: var(--accent3);
+    }
+
+    .chk-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 0;
+      font-size: 7.5px;
+      color: var(--muted);
+    }
+
+    .chk-icon {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1.5px solid #2e2e40;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .chk-icon.done {
+      background: var(--accent3);
+      border-color: var(--accent3);
+      color: white;
+      font-size: 7px;
+    }
+
+    .chk-item.done-item { color: #5a5a6e; text-decoration: line-through; }
+
+    /* ── Recommendation banner ── */
+    .rec-banner {
+      max-width: 1200px;
+      margin: 0 auto 80px;
+      padding: 0 40px;
+    }
+
+    .rec-inner {
+      background: linear-gradient(135deg, #1a1433 0%, #0f1e2e 100%);
+      border: 1px solid #3b3070;
+      border-radius: var(--radius);
+      padding: 32px 40px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .rec-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .rec-text h3 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin-bottom: 6px;
+    }
+
+    .rec-text p {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 560px;
+    }
+
+    /* ── Comparison table ── */
+    .comparison {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 40px;
+      border-top: 1px solid var(--border);
+    }
+
+    .comparison h2 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      margin-bottom: 24px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    td:first-child { color: var(--muted); }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .pill-high { background: #0d2010; color: var(--accent3); border: 1px solid #1a4030; }
+    .pill-mid  { background: #1a1220; color: #a78bfa; border: 1px solid #3b2f6e; }
+    .pill-low  { background: #201010; color: #f87171; border: 1px solid #3f1e1e; }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer-refs a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 16px;
+    }
+
+    .footer-refs a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header>
+  <div class="logo">
+    <div class="logo-dot"></div>
+    UX Storytelling
+  </div>
+  <span class="header-tag">Setup Options · Mobbin Patterns</span>
+</header>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-eyebrow">
+    <span></span>
+    Exploração de design
+    <span></span>
+  </div>
+  <h1>3 Opções de Setup<br/>para UX Storytelling</h1>
+  <p>Cada opção é inspirada em padrões reais coletados no Mobbin — referência de UI/UX de apps como Duolingo, Figma, Notion, Slack e Airtable.</p>
+</div>
+
+<!-- ══════════════════════════
+     OPÇÃO 1 — PROGRESSIVE WIZARD
+══════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="option-badge badge-1">01</div>
+    <div class="section-meta">
+      <h2>Progressive Wizard</h2>
+      <p>Passo a passo guiado. Uma decisão por tela, com progresso visível e baixa carga cognitiva. Ideal para usuários novos que precisam de orientação.</p>
+      <div class="ref-chips">
+        <span class="ref-chip">Duolingo</span>
+        <span class="ref-chip">Linear</span>
+        <span class="ref-chip">Notion</span>
+        <span class="ref-chip">Loom</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="screens-grid">
+
+    <!-- Screen 1: Boas-vindas -->
+    <div class="screen-card">
+      <div class="screen-preview">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div style="text-align:center; margin-bottom: 14px;">
+            <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#6e56cf,#3b82f6);margin:0 auto 10px;"></div>
+            <div style="font-size:9px;font-weight:700;color:#d0d0e0;">UX Storytelling</div>
+            <div style="font-size:7.5px;color:#5e5e72;margin-top:3px;">Conte histórias que importam</div>
+          </div>
+          <div class="wiz-progress-bar"><div class="wiz-progress-fill" style="width:10%;"></div></div>
+          <div class="wiz-question">Bem-vinda! Vamos configurar<br/>seu espaço em 4 passos.</div>
+          <div style="font-size:7.5px;color:#5e5e72;margin-bottom:12px;">Menos de 2 minutos</div>
+          <div class="wiz-cta" style="margin-top:auto;">Começar →</div>
+        </div>
+      </div>
+      <div class="screen-label">
+        <span class="app-name">Boas-vindas</span>
+        <span class="step-tag">Tela 1</span>
+      </div>
+    </div>
+
+    <!-- Screen 2: Objetivo -->
+    <div class="screen-card">
+      <div class="screen-preview">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="wiz-step-dots">
+            <div class="wiz-dot active"></div>
+            <div class="wiz-dot"></div>
+            <div class="wiz-dot"></div>
+            <div class="wiz-dot"></div>
+          </div>
+          <div class="wiz-progress-bar"><div class="wiz-progress-fill" style="width:25%;"></div></div>
+          <div class="wiz-question">Qual é o seu principal<br/>objetivo?</div>
+          <div class="wiz-option selected">
+            <div class="wiz-radio"><div class="wiz-radio-inner"></div></div>
+            Contar histórias de pesquisa
+          </div>
+          <div class="wiz-option">
+            <div class="wiz-radio"></div>
+            Apresentar jornada do usuário
+          </div>
+          <div class="wiz-option">
+            <div class="wiz-radio"></div>
+            Documentar insights
+          </div>
+          <div class="wiz-cta" style="margin-top:auto;">Continuar →</div>
+        </div>
+      </div>
+      <div class="screen-label">
+        <span class="app-name">Objetivo</span>
+        <span class="step-tag">Tela 2</span>
+      </div>
+    </div>
+
+    <!-- Screen 3: Público -->
+    <div class="screen-card">
+      <div class="screen-preview">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="wiz-step-dots">
+            <div class="wiz-dot"></div>
+            <div class="wiz-dot active"></div>
+            <div class="wiz-dot"></div>
+            <div class="wiz-dot"></div>
+          </div>
+          <div class="wiz-progress-bar"><div class="wiz-progress-fill" style="width:50%;"></div></div>
+          <div class="wiz-question">Quem é seu<br/>público-alvo?</div>
+          <div class="wiz-option">
+            <div class="wiz-radio"></div>
+            Stakeholders internos
+          </div>
+          <div class="wiz-option selected">
+            <div class="wiz-radio"><div class="wiz-radio-inner"></div></div>
+            Times de produto
+          </div>
+          <div class="wiz-option">
+            <div class="wiz-radio"></div>
+            Clientes / usuários finais
+          </div>
+          <div class="wiz-cta" style="margin-top:auto;">Continuar →</div>
+        </div>
+      </div>
+      <div class="screen-label">
+        <span class="app-name">Público</span>
+        <span class="step-tag">Tela 3</span>
+      </div>
+    </div>
+
+    <!-- Screen 4: Formato -->
+    <div class="screen-card">
+      <div class="screen-preview">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="wiz-step-dots">
+            <div class="wiz-dot"></div>
+            <div class="wiz-dot"></div>
+            <div class="wiz-dot active"></div>
+            <div class="wiz-dot"></div>
+          </div>
+          <div class="wiz-progress-bar"><div class="wiz-progress-fill" style="width:75%;"></div></div>
+          <div class="wiz-question">Qual formato<br/>prefere?</div>
+          <div class="wiz-option">
+            <div class="wiz-radio"></div>
+            Narrativa linear
+          </div>
+          <div class="wiz-option">
+            <div class="wiz-radio"></div>
+            Mapa de jornada
+          </div>
+          <div class="wiz-option selected">
+            <div class="wiz-radio"><div class="wiz-radio-inner"></div></div>
+            Storyboard visual
+          </div>
+          <div class="wiz-cta" style="margin-top:auto;">Continuar →</div>
+        </div>
+      </div>
+      <div class="screen-label">
+        <span class="app-name">Formato</span>
+        <span class="step-tag">Tela 4</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="verdict-row">
+    <div class="verdict-box pros">
+      <h4>Pontos fortes</h4>
+      <ul>
+        <li>Alta taxa de conclusão por guiar cada passo</li>
+        <li>Baixa carga cognitiva por tela</li>
+        <li>Dados de onboarding ricos para personalização</li>
+      </ul>
+    </div>
+    <div class="verdict-box cons">
+      <h4>Pontos fracos</h4>
+      <ul>
+        <li>Percepção de lentidão para usuários experientes</li>
+        <li>Bloqueia o acesso ao produto até o fim</li>
+        <li>Custo de manutenção alto se perguntas mudarem</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     OPÇÃO 2 — TEMPLATE SELECTION
+══════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="option-badge badge-2">02</div>
+    <div class="section-meta">
+      <h2>Template Selection</h2>
+      <p>O usuário escolhe um ponto de partida pré-configurado. O setup é implícito — configurações são herdadas do template escolhido.</p>
+      <div class="ref-chips">
+        <span class="ref-chip">Figma</span>
+        <span class="ref-chip">Miro</span>
+        <span class="ref-chip">Webflow</span>
+        <span class="ref-chip">Notion</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="screens-grid">
+
+    <!-- Screen 1: Grid de templates -->
+    <div class="screen-card">
+      <div class="screen-preview">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="tmpl-header">Escolha um template</div>
+          <div class="tmpl-sub">Você pode personalizar depois</div>
+          <div class="tmpl-grid">
+            <div class="tmpl-card active">
+              <div class="tmpl-thumb">
+                <div class="tmpl-thumb-lines">
+                  <div class="tmpl-line accent" style="width:70%"></div>
+                  <div class="tmpl-line" style="width:90%"></div>
+                  <div class="tmpl-line short"></div>
+                  <div class="tmpl-line accent medium"></div>
+                  <div class="tmpl-line" style="width:50%"></div>
+                </div>
+              </div>
+              <div class="tmpl-name">Jornada do Usuário</div>
+            </div>
+            <div class="tmpl-card">
+              <div class="tmpl-thumb">
+                <div class="tmpl-thumb-lines">
+                  <div class="tmpl-line" style="width:80%"></div>
+                  <div class="tmpl-line short"></div>
+                  <div class="tmpl-line" style="width:90%"></div>
+                  <div class="tmpl-line medium"></div>
+                  <div class="tmpl-line" style="width:60%"></div>
+                </div>
+              </div>
+              <div class="tmpl-name">Narrativa</div>
+            </div>
+            <div class="tmpl-card">
+              <div class="tmpl-thumb">
+                <div class="tmpl-thumb-lines">
+                  <div class="tmpl-line medium"></div>
+                  <div class="tmpl-line short"></div>
+                  <div class="tmpl-line" style="width:85%"></div>
+                  <div class="tmpl-line" style="width:40%"></div>
+                  <div class="tmpl-line short"></div>
+                </div>
+              </div>
+              <div class="tmpl-name">Persona Story</div>
+            </div>
+            <div class="tmpl-card" style="aspect-ratio:1;">
+              <div class="tmpl-blank" style="height:100%; min-height:55px;">
+                <div class="tmpl-blank-plus">+</div>
+                <div class="tmpl-blank-text">Em branco</div>
+              </div>
+            </div>
+          </div>
+          <div class="tmpl-cta" style="margin-top:auto;">Usar este template →</div>
+        </div>
+      </div>
+      <div class="screen-label">
+        <span class="app-name">Galeria</span>
+        <span class="step-tag">Tela 1</span>
+      </div>
+    </div>
+
+    <!-- Screen 2: Preview do template -->
+    <div class="screen-card">
+      <div class="screen-preview">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div style="font-size:8px;color:#5e5e72;margin-bottom:8px;">← Voltar aos templates</div>
+          <div style="font-size:9px;font-weight:600;color:#d0d0e0;margin-bottom:4px;">Jornada do Usuário</div>
+          <div style="font-size:7.5px;color:#5e5e72;margin-bottom:10px;">Preview · 5 seções incluídas</div>
+          <div style="background:#16161a;border:1px solid #2a2a35;border-radius:6px;padding:10px;margin-bottom:8px;">
+            <div style="height:3px;width:60%;background:#3b82f6;border-radius:2px;margin-bottom:5px;opacity:0.7;"></div>
+            <div style="height:2px;width:90%;background:#2e2e38;border-radius:2px;margin-bottom:4px;"></div>
+            <div style="height:2px;width:70%;background:#2e2e38;border-radius:2px;margin-bottom:4px;"></div>
+            <div style="height:2px;width:85%;background:#2e2e38;border-radius:2px;"></div>
+          </div>
+          <div style="display:flex;gap:5px;margin-bottom:8px;">
+            <div style="flex:1;background:#16161a;border:1px solid #2a2a35;border-radius:5px;padding:7px;font-size:7px;color:#5e5e72;">Descoberta</div>
+            <div style="flex:1;background:#161e2e;border:1px solid #1d4070;border-radius:5px;padding:7px;font-size:7px;color:#60a5fa;">Consideração</div>
+            <div style="flex:1;background:#16161a;border:1px solid #2a2a35;border-radius:5px;padding:7px;font-size:7px;color:#5e5e72;">Decisão</div>
+          </div>
+          <div class="tmpl-cta" style="background:var(--accent2);margin-top:auto;">Usar este template →</div>
+        </div>
+      </div>
+      <div class="screen-label">
+        <span class="app-name">Preview</span>
+        <span class="step-tag">Tela 2</span>
+      </div>
+    </div>
+
+    <!-- Screen 3: Nome do projeto -->
+    <div class="screen-card">
+      <div class="screen-preview">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div style="font-size:9px;font-weight:600;color:#d0d0e0;margin-bottom:4px;">Quase lá!</div>
+          <div style="font-size:7.5px;color:#5e5e72;margin-bottom:14px;">Dê um nome ao seu projeto</div>
+          <div style="font-size:7.5px;color:#8e8e9a;margin-bottom:5px;">Nome do projeto</div>
+          <div style="background:#16161a;border:1.5px solid var(--accent2);border-radius:6px;padding:8px 10px;font-size:8.5px;color:#d0d0e0;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;">
+            Jornada — App Mobile
+            <div style="width:1.5px;height:12px;background:var(--accent2);"></div>
+          </div>
+          <div style="font-size:7.5px;color:#5e5e72;margin-bottom:14px;">Template: Jornada do Usuário</div>
+          <div style="background:#1a1a20;border:1px solid #2a2a35;border-radius:6px;padding:8px 10px;margin-bottom:auto;">
+            <div style="font-size:7px;color:#5e5e72;margin-bottom:4px;">Configurações herdadas</div>
+            <div style="display:flex;gap:4px;flex-wrap:wrap;">
+              <span style="background:#16161a;border:1px solid #2a2a35;border-radius:3px;padding:2px 6px;font-size:6.5px;color:#5e5e72;">5 seções</span>
+              <span style="background:#16161a;border:1px solid #2a2a35;border-radius:3px;padding:2px 6px;font-size:6.5px;color:#5e5e72;">Público: Produto</span>
+            </div>
+          </div>
+          <div class="tmpl-cta" style="background:var(--accent2);margin-top:10px;">Criar projeto →</div>
+        </div>
+      </div>
+      <div class="screen-label">
+        <span class="app-name">Nomeação</span>
+        <span class="step-tag">Tela 3</span>
+      </div>
+    </div>
+
+    <!-- Screen 4: Projeto aberto -->
+    <div class="screen-card">
+      <div class="screen-preview">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+            <div>
+              <div style="font-size:9px;font-weight:600;color:#d0d0e0;">Jornada — App Mobile</div>
+              <div style="font-size:7px;color:#5e5e72;">Jornada do Usuário</div>
+            </div>
+            <div style="background:var(--accent2);border-radius:4px;padding:3px 8px;font-size:7px;color:white;">Editar</div>
+          </div>
+          <div style="display:flex;gap:5px;overflow:hidden;margin-bottom:8px;">
+            <div style="min-width:60px;background:#161e2e;border:1px solid #1d4070;border-radius:5px;padding:7px;font-size:7px;color:#60a5fa;text-align:center;">Descoberta</div>
+            <div style="min-width:60px;background:#16161a;border:1px solid #2a2a35;border-radius:5px;padding:7px;font-size:7px;color:#5e5e72;text-align:center;">Consideração</div>
+            <div style="min-width:60px;background:#16161a;border:1px solid #2a2a35;border-radius:5px;padding:7px;font-size:7px;color:#5e5e72;text-align:center;">Decisão</div>
+          </div>
+          <div style="background:#16161a;border:1px solid #2a2a35;border-radius:6px;padding:10px;margin-bottom:6px;">
+            <div style="font-size:7.5px;color:#8e8e9a;margin-bottom:6px;">Descoberta</div>
+            <div style="height:2px;width:80%;background:#2e2e38;border-radius:2px;margin-bottom:4px;"></div>
+            <div style="height:2px;width:60%;background:#2e2e38;border-radius:2px;margin-bottom:4px;"></div>
+            <div style="height:2px;width:90%;background:#2e2e38;border-radius:2px;"></div>
+          </div>
+          <div style="text-align:center;font-size:7px;color:#3e3e4e;">+ Adicionar seção</div>
+        </div>
+      </div>
+      <div class="screen-label">
+        <span class="app-name">Projeto aberto</span>
+        <span class="step-tag">Tela 4</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="verdict-row">
+    <div class="verdict-box pros">
+      <h4>Pontos fortes</h4>
+      <ul>
+        <li>Time-to-value imediato — usuário vê o produto funcionando</li>
+        <li>Setup implícito reduz fricção no onboarding</li>
+        <li>Templates educam sobre as possibilidades do produto</li>
+      </ul>
+    </div>
+    <div class="verdict-box cons">
+      <h4>Pontos fracos</h4>
+      <ul>
+        <li>Requer templates de alta qualidade para não frustrar</li>
+        <li>Usuários podem escolher o template errado</li>
+        <li>Maior custo de manutenção dos templates ao longo do tempo</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     OPÇÃO 3 — CONTEXTUAL CHECKLIST
+══════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="option-badge badge-3">03</div>
+    <div class="section-meta">
+      <h2>Contextual Checklist</h2>
+      <p>O usuário entra direto no produto com estado mínimo válido. Um painel de setup progressivo incentiva completar as configurações gradualmente, sem bloquear o uso.</p>
+      <div class="ref-chips">
+        <span class="ref-chip">Slack</span>
+        <span class="ref-chip">Airtable</span>
+        <span class="ref-chip">Intercom</span>
+        <span class="ref-chip">Linear</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="screens-grid">
+
+    <!-- Screen 1: Criação rápida -->
+    <div class="screen-card">
+      <div class="screen-preview">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div style="font-size:9px;font-weight:600;color:#d0d0e0;margin-bottom:4px;">Novo projeto</div>
+          <div style="font-size:7.5px;color:#5e5e72;margin-bottom:14px;">Leva menos de 10 segundos</div>
+          <div style="font-size:7.5px;color:#8e8e9a;margin-bottom:5px;">Nome do projeto</div>
+          <div style="background:#16161a;border:1.5px solid var(--accent3);border-radius:6px;padding:8px 10px;font-size:8.5px;color:#d0d0e0;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;">
+            Meu projeto
+            <div style="width:1.5px;height:12px;background:var(--accent3);"></div>
+          </div>
+          <div style="background:#0d2010;border:1px solid #1a4030;border-radius:6px;padding:10px;margin-bottom:auto;">
+            <div style="font-size:7px;color:var(--accent3);margin-bottom:3px;">Você pode configurar depois</div>
+            <div style="font-size:7px;color:#5e5e72;">Formato, público e mais estarão disponíveis no painel de setup.</div>
+          </div>
+          <div style="background:var(--accent3);border-radius:7px;padding:8px;text-align:center;font-size:8.5px;font-weight:600;color:white;margin-top:10px;">Criar projeto →</div>
+        </div>
+      </div>
+      <div class="screen-label">
+        <span class="app-name">Criação rápida</span>
+        <span class="step-tag">Tela 1</span>
+      </div>
+    </div>
+
+    <!-- Screen 2: App com checklist -->
+    <div class="screen-card">
+      <div class="screen-preview">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="chk-app-header">
+            <div class="chk-avatar"></div>
+            <div>
+              <div class="chk-app-title">Meu projeto</div>
+              <div class="chk-app-sub">Setup: 2 de 5 concluídos</div>
+            </div>
+          </div>
+          <div class="chk-content-preview">
+            <div class="chk-preview-line" style="width:70%;"></div>
+            <div class="chk-preview-line" style="width:90%;"></div>
+            <div class="chk-preview-line" style="width:50%;"></div>
+          </div>
+          <div class="chk-panel">
+            <div class="chk-panel-header">
+              <span class="chk-panel-title">Complete seu setup</span>
+              <span class="chk-progress-text">2/5</span>
+            </div>
+            <div class="chk-item done-item">
+              <div class="chk-icon done">✓</div>
+              Nomeie seu projeto
+            </div>
+            <div class="chk-item done-item">
+              <div class="chk-icon done">✓</div>
+              Escolha o formato
+            </div>
+            <div class="chk-item">
+              <div class="chk-icon"></div>
+              Adicione sua pesquisa
+            </div>
+            <div class="chk-item">
+              <div class="chk-icon"></div>
+              Defina o público-alvo
+            </div>
+            <div class="chk-item">
+              <div class="chk-icon"></div>
+              Convide colaboradores
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-label">
+        <span class="app-name">App + Checklist</span>
+        <span class="step-tag">Tela 2</span>
+      </div>
+    </div>
+
+    <!-- Screen 3: Item sendo completado -->
+    <div class="screen-card">
+      <div class="screen-preview">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div style="font-size:8px;color:#5e5e72;margin-bottom:10px;">← Voltar ao projeto</div>
+          <div style="font-size:9px;font-weight:600;color:#d0d0e0;margin-bottom:4px;">Adicione sua pesquisa</div>
+          <div style="font-size:7.5px;color:#5e5e72;margin-bottom:14px;">Passo 3 de 5 no setup</div>
+          <div style="background:#16161a;border:1px solid #2a2a35;border-radius:6px;padding:10px;margin-bottom:8px;">
+            <div style="font-size:7px;color:#5e5e72;margin-bottom:6px;">Entrevistas realizadas</div>
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <div style="background:#1a1a20;border-radius:4px;padding:5px 8px;font-size:7px;color:#8e8e9a;">+ Adicionar entrevista</div>
+              <div style="background:#1a1a20;border-radius:4px;padding:5px 8px;font-size:7px;color:#8e8e9a;">+ Importar de arquivo</div>
+            </div>
+          </div>
+          <div style="background:#0d2010;border:1px solid #1a4030;border-radius:6px;padding:8px;margin-bottom:auto;">
+            <div style="font-size:7px;color:var(--accent3);">Você pode pular por agora</div>
+          </div>
+          <div style="background:var(--accent3);border-radius:7px;padding:8px;text-align:center;font-size:8.5px;font-weight:600;color:white;margin-top:10px;">Salvar e continuar</div>
+        </div>
+      </div>
+      <div class="screen-label">
+        <span class="app-name">Step contextual</span>
+        <span class="step-tag">Tela 3</span>
+      </div>
+    </div>
+
+    <!-- Screen 4: Setup concluído -->
+    <div class="screen-card">
+      <div class="screen-preview">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="chk-app-header">
+            <div class="chk-avatar"></div>
+            <div>
+              <div class="chk-app-title">Meu projeto</div>
+              <div class="chk-app-sub" style="color:var(--accent3);">Setup completo! 🎉</div>
+            </div>
+          </div>
+          <div class="chk-content-preview" style="min-height:80px;">
+            <div class="chk-preview-line" style="width:70%;background:#1a4030;"></div>
+            <div class="chk-preview-line" style="width:90%;"></div>
+            <div class="chk-preview-line" style="width:50%;"></div>
+            <div class="chk-preview-line" style="width:80%;"></div>
+          </div>
+          <div class="chk-panel" style="border-color:#1a4030;background:#0d1f1a;">
+            <div class="chk-panel-header">
+              <span class="chk-panel-title">Setup completo</span>
+              <span class="chk-progress-text">5/5</span>
+            </div>
+            <div class="chk-item done-item"><div class="chk-icon done">✓</div>Nomeie seu projeto</div>
+            <div class="chk-item done-item"><div class="chk-icon done">✓</div>Escolha o formato</div>
+            <div class="chk-item done-item"><div class="chk-icon done">✓</div>Adicione sua pesquisa</div>
+            <div class="chk-item done-item"><div class="chk-icon done">✓</div>Defina o público-alvo</div>
+            <div class="chk-item done-item"><div class="chk-icon done">✓</div>Convide colaboradores</div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-label">
+        <span class="app-name">Setup concluído</span>
+        <span class="step-tag">Tela 4</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="verdict-row">
+    <div class="verdict-box pros">
+      <h4>Pontos fortes</h4>
+      <ul>
+        <li>Acesso imediato ao produto, sem bloqueio</li>
+        <li>Engajamento progressivo e natural</li>
+        <li>Usuário sente progresso e senso de conquista</li>
+      </ul>
+    </div>
+    <div class="verdict-box cons">
+      <h4>Pontos fracos</h4>
+      <ul>
+        <li>Usuários podem ignorar o checklist e ficarem incompletos</li>
+        <li>Produto precisa funcionar bem com estado mínimo</li>
+        <li>Requer nudges e emails para recuperar dropoffs</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══ COMPARISON TABLE ══ -->
+<div class="comparison">
+  <h2>Comparativo</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Critério</th>
+        <th>01 · Progressive Wizard</th>
+        <th>02 · Template Selection</th>
+        <th>03 · Contextual Checklist</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Taxa de conclusão</td>
+        <td><span class="pill pill-high">Alta</span></td>
+        <td><span class="pill pill-high">Alta</span></td>
+        <td><span class="pill pill-mid">Média</span></td>
+      </tr>
+      <tr>
+        <td>Time-to-value</td>
+        <td><span class="pill pill-low">Lento</span></td>
+        <td><span class="pill pill-high">Imediato</span></td>
+        <td><span class="pill pill-high">Imediato</span></td>
+      </tr>
+      <tr>
+        <td>Carga cognitiva</td>
+        <td><span class="pill pill-high">Baixa</span></td>
+        <td><span class="pill pill-mid">Média</span></td>
+        <td><span class="pill pill-high">Baixa</span></td>
+      </tr>
+      <tr>
+        <td>Personalização</td>
+        <td><span class="pill pill-high">Alta</span></td>
+        <td><span class="pill pill-mid">Média</span></td>
+        <td><span class="pill pill-mid">Média</span></td>
+      </tr>
+      <tr>
+        <td>Custo de implementação</td>
+        <td><span class="pill pill-mid">Médio</span></td>
+        <td><span class="pill pill-low">Alto</span></td>
+        <td><span class="pill pill-high">Baixo</span></td>
+      </tr>
+      <tr>
+        <td>Melhor para</td>
+        <td>Primeiro acesso, usuários novos</td>
+        <td>Produtos criativos e ferramentas</td>
+        <td>SaaS com valor imediato</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ══ RECOMMENDATION ══ -->
+<div class="rec-banner">
+  <div class="rec-inner">
+    <div class="rec-icon">★</div>
+    <div class="rec-text">
+      <h3>Recomendação para UX Storytelling</h3>
+      <p>Combinar <strong>Template Selection (02)</strong> como entrada principal com o <strong>Contextual Checklist (03)</strong> como refinamento pós-onboarding. O usuário vê valor imediato via template e vai configurando o restante no seu próprio ritmo — padrão consolidado em ferramentas criativas como Figma e Notion.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div>UX Storytelling · Setup Options · Hotmart Design</div>
+  <div class="footer-refs">
+    Referências Mobbin:
+    <a href="https://mobbin.com/explore/web/flows/onboarding" target="_blank">Onboarding Web →</a>
+    <a href="https://mobbin.com/explore/mobile/flows/onboarding" target="_blank">Onboarding Mobile →</a>
+    <a href="https://mobbin.com/explore/web/screens/select" target="_blank">Select Patterns →</a>
+  </div>
+</footer>
+
+</body>
+</html>
